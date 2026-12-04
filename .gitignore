@@ -19,6 +19,14 @@ components.d.ts
 /cypress/videos/
 /cypress/screenshots/
 
+# Local env files
+.env
+.env.*
+!.env.example
+
+# Tool caches
+.eslintcache
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
