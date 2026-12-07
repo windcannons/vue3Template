@@ -2,6 +2,7 @@ import { ElMessage } from 'element-plus'
 import 'element-plus/es/components/message/style/css'
 
 export default {
+  /** @param {HTMLInputElement} el */
   mounted(el) {
     // 监听失去焦点事件
     el.addEventListener('blur', () => {
@@ -19,6 +20,7 @@ export default {
   }
 }
 
+/** @param {HTMLInputElement} el */
 function validatePhoneNumber(el) {
   const phoneRegExp = /^1[3-9]\d{9}$/
   const value = el.value

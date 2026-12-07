@@ -18,6 +18,7 @@ const requests = axios.create({
   timeout: Number(import.meta.env.VITE_API_TIMEOUT || 15000)
 })
 
+/** @param {string} name */
 function getCookie(name) {
   const prefix = `${name}=`
   const item = document.cookie
@@ -27,12 +28,18 @@ function getCookie(name) {
   return item ? decodeURIComponent(item.slice(prefix.length)) : ''
 }
 
+/**
+ * @param {string} name
+ * @param {string} value
+ * @param {number} [days]
+ */
 function setCookie(name, value, days = 1) {
   const expires = new Date(Date.now() + days * 24 * 60 * 60 * 1000).toUTCString()
   const secure = window.location.protocol === 'https:' ? '; Secure' : ''
   document.cookie = `${name}=${encodeURIComponent(value)}; path=/; expires=${expires}; SameSite=Lax${secure}`
 }
 
+/** @param {string} name */
 function clearCookie(name) {
   document.cookie = `${name}=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT`
 }
@@ -46,8 +53,10 @@ function handleUnauthorized() {
 
 // 全局 Loading：并发请求计数，归零后关闭；单个请求可传 silent: true 关闭
 let loadingCount = 0
+/** @type {ReturnType<typeof ElLoading.service> | null} */
 let loadingInstance = null
 
+/** @param {(import('axios').AxiosRequestConfig & { silent?: boolean }) | undefined} config */
 function showLoading(config) {
   if (!config || config.silent) return
   loadingCount += 1
@@ -60,6 +69,7 @@ function showLoading(config) {
   }
 }
 
+/** @param {(import('axios').AxiosRequestConfig & { silent?: boolean }) | undefined} config */
 function hideLoading(config) {
   if (!config || config.silent) return
   loadingCount = Math.max(0, loadingCount - 1)

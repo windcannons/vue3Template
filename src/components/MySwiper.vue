@@ -18,7 +18,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 // 轮播图
 import { onBeforeUnmount, onMounted } from 'vue'
 import Swiper from 'swiper'
@@ -29,7 +29,7 @@ import 'swiper/css/pagination'
 
 Swiper.use([Autoplay, Navigation, Pagination])
 
-let swiper = null
+let swiper: Swiper | null = null
 
 onMounted(() => {
   swiper = new Swiper('.mySwiper', {

@@ -12,8 +12,11 @@
     "dev": "vite --host=0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "eslint . --ext .js,.vue",
-    "lint:fix": "eslint . --ext .js,.vue --fix",
+    "lint": "eslint . --ext .js,.ts,.vue",
+    "lint:fix": "eslint . --ext .js,.ts,.vue --fix",
+    "typecheck": "vue-tsc --noEmit -p jsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "format": "prettier --write .",
     "prepare": "husky || exit 0",
     "commitlint": "commitlint --edit"
@@ -34,6 +37,8 @@
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
+    "@types/crypto-js": "^4.2.2",
+    "@typescript-eslint/parser": "^7.18.0",
     "@unocss/preset-rem-to-px": "66.13.0",
     "@unocss/vite": "66.13.0",
     "@vitejs/plugin-vue": "^5.2.1",
@@ -44,12 +49,15 @@
     "lint-staged": "^15.5.2",
     "prettier": "^3.10.1",
     "terser": "^5.31.6",
+    "typescript": "^5.9.3",
     "unocss": "66.13.0",
     "unplugin-auto-import": "^19.2.0",
     "unplugin-vue-components": "^28.5.0",
     "vite": "6.2.0",
     "vite-plugin-vue-devtools": "^7.7.2",
-    "vue-eslint-parser": "^9.4.3"
+    "vitest": "^2.1.9",
+    "vue-eslint-parser": "^9.4.3",
+    "vue-tsc": "^2.2.12"
   },
   "pnpm": {
     "ignoredBuiltDependencies": [

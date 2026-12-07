@@ -20,7 +20,11 @@ app.use(router)
 app.directive('isPhone', isPhone)
 
 // 全局错误兜底：渲染、生命周期、事件中的未捕获异常
-app.config.errorHandler = (err, _instance, info) => {
+app.config.errorHandler = (
+  /** @type {unknown} */ err,
+  /** @type {import('vue').ComponentPublicInstance | null} */ _instance,
+  /** @type {string} */ info
+) => {
   console.error('[全局异常]', info, err)
   ElMessage.error('页面发生异常，请稍后重试')
 }

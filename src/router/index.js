@@ -24,11 +24,6 @@ const router = createRouter({
           path: 'components',
           name: 'components',
           component: () => import('../views/ComponentsView.vue')
-        },
-        {
-          path: 'source',
-          name: 'source',
-          component: () => import('../views/SourceView.vue')
         }
       ]
     },

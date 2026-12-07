@@ -21,15 +21,15 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 import { debounceFn } from '@/plugins/utils'
 
 const text = ref('😊')
 
 // 方法触发的防抖，可手动配置时间
-const setInp = debounceFn((e) => {
-  text.value = e.target.value
+const setInp = debounceFn((e: Event) => {
+  text.value = (e.target as HTMLInputElement).value
 }, 500)
 </script>
 

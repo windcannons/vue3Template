@@ -5,6 +5,10 @@ import CryptoJS from 'crypto-js'
 const AES_KEY = import.meta.env.VITE_AES_KEY
 const AES_IV = import.meta.env.VITE_AES_IV
 
+/**
+ * @param {string} [key]
+ * @param {string} [iv]
+ */
 function parseKeyAndIv(key, iv) {
   const finalKey = key || AES_KEY
   const finalIv = iv || AES_IV
@@ -21,6 +25,11 @@ function parseKeyAndIv(key, iv) {
 }
 
 // AES 对称加密
+/**
+ * @param {unknown} value
+ * @param {string} [key]
+ * @param {string} [iv]
+ */
 export function encryptionValue(value, key, iv) {
   const parsed = parseKeyAndIv(key, iv)
   const encrypted = CryptoJS.AES.encrypt(String(value), parsed.key, {
@@ -32,6 +41,11 @@ export function encryptionValue(value, key, iv) {
 }
 
 // AES 对称解密
+/**
+ * @param {string} value
+ * @param {string} [key]
+ * @param {string} [iv]
+ */
 export function decryptionValue(value, key, iv) {
   const parsed = parseKeyAndIv(key, iv)
   const decrypted = CryptoJS.AES.decrypt(value, parsed.key, {

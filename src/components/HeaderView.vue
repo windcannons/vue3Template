@@ -16,9 +16,6 @@
           <RouterLink to="/components" class="nav-link" active-class="nav-link-active">
             组件
           </RouterLink>
-          <RouterLink to="/source" class="nav-link" active-class="nav-link-active">
-            封装
-          </RouterLink>
         </nav>
       </div>
       <div class="flex items-center gap-12">
@@ -31,7 +28,7 @@
   </header>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
 import { Search } from '@element-plus/icons-vue'
 import bus from '../bus'
@@ -39,7 +36,7 @@ import bus from '../bus'
 const busMsg = ref('')
 const input3 = ref('')
 
-const processMsg = (val) => {
+const processMsg = (val?: { name?: string }) => {
   busMsg.value = val?.name || ''
 }
 

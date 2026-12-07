@@ -3,10 +3,11 @@
   <div ref="Chart" class="mt-16 h-420 w-full" />
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 // 按需引入 echarts，避免全量打包
 import * as echarts from 'echarts/core'
+import type { EChartsType } from 'echarts/core'
 import { LineChart } from 'echarts/charts'
 import {
   GridComponent,
@@ -27,8 +28,8 @@ echarts.use([
   CanvasRenderer
 ])
 
-const Chart = ref()
-let chart = null
+const Chart = ref<HTMLElement | null>(null)
+let chart: EChartsType | null = null
 
 const resizeChart = () => {
   chart?.resize()
@@ -48,6 +49,7 @@ onBeforeUnmount(() => {
 
 // echarts
 const initChart = () => {
+  if (!Chart.value) return
   chart = echarts.init(Chart.value)
   const option = {
     color: ['#16a34a', '#22c55e', '#4ade80', '#86efac', '#15803d'],
