@@ -91,7 +91,7 @@ pnpm format
 
 ## 组件库说明
 
-当前模板默认使用 **Element Plus**，通过 `unplugin-vue-components` 的 `ElementPlusResolver` 按需引入。
+当前决策：**保留 Element Plus，暂不迁移到 Ant Design Vue**。组件通过 `unplugin-vue-components` 的 `ElementPlusResolver` 按需引入，避免全量加载。
 
 如果新项目要求使用 **Ant Design Vue**，需要：
 
