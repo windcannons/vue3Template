@@ -1,37 +1,28 @@
 import './assets/main.less'
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
-import './plugins/setRem'
-import 'amfe-flexible'
-import ElementPlus from 'element-plus'
-import * as ElementPlusIconsVue from '@element-plus/icons-vue'
-import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
-import 'element-plus/dist/index.css'
 import router from './router'
 import App from './App.vue'
-import 'swiper/css';
-import 'swiper/swiper-bundle.css'
-import piniaPluginPersist from 'pinia-plugin-persist'
-import isPhone
-    from "./utils/isPhone";
-// main.ts
+import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
+import { ElMessage } from 'element-plus'
+import 'element-plus/es/components/message/style/css'
+import isPhone from './utils/isPhone'
+// Element Plus 组件与样式由 unplugin-vue-components 按需引入
 import 'virtual:uno.css'
 
-
 const Pinia = createPinia()
-Pinia.use(piniaPluginPersist)
+Pinia.use(piniaPluginPersistedstate)
 
 const app = createApp(App)
-for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
-    app.component(key, component);
-}
-
-app.use(ElementPlus, {
-    locale: zhCn,
-})
 app.use(Pinia)
 app.use(router)
 // 全局注册自定义指令
 app.directive('isPhone', isPhone)
+
+// 全局错误兜底：渲染、生命周期、事件中的未捕获异常
+app.config.errorHandler = (err, _instance, info) => {
+  console.error('[全局异常]', info, err)
+  ElMessage.error('页面发生异常，请稍后重试')
+}
 
 app.mount('#app')

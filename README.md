@@ -2,9 +2,7 @@
 
 #### 使用element-plus组件
 
-#### 使用rem布局 当图纸大小为1920时，1px=1rem
-
-可在setRem.js中设置比例
+#### 使用 UnoCSS rem-to-px 布局（构建期将 rem 工具类转为 px，1rem = 1px）
 
 #### 配置了pinia数据持久化
 

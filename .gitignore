@@ -13,7 +13,7 @@ dist
 dist-ssr
 coverage
 *.local
-auto-import.d.ts
+auto-imports.d.ts
 components.d.ts
 
 /cypress/videos/

@@ -1,5 +1,5 @@
-import requests from "@/api/request.js";
+import requests from '@/api/request.js'
 
-export let reportTypeList = (data) => {
-    return requests.get(`/api/officialWebsite/reportTypeListPC?${new URLSearchParams(data)}`)
+export const reportTypeList = (data) => {
+  return requests.get('/officialWebsite/reportTypeListPC', { params: data })
 }
